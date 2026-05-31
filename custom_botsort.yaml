@@ -1,0 +1,27 @@
+# Custom BoT-SORT tracker configuration for Ultralytics YOLO.
+# Required by Ultralytics. Without this key, model.track() raises:
+# AttributeError: 'IterableSimpleNamespace' object has no attribute 'tracker_type'
+tracker_type: botsort
+
+# Association thresholds. Lower values keep more detections available for tracking,
+# while higher values are stricter and may reduce false matches.
+track_high_thresh: 0.25
+track_low_thresh: 0.10
+new_track_thresh: 0.25
+match_thresh: 0.60
+
+# Number of frames to keep lost tracks before removing them.
+track_buffer: 30
+
+# Fuse detection confidence into matching score.
+fuse_score: true
+
+# BoT-SORT global motion compensation. sparseOptFlow is useful for slight camera shake.
+gmc_method: sparseOptFlow
+
+# BoT-SORT matching gates.
+proximity_thresh: 0.70
+appearance_thresh: 0.25
+
+# Keep ReID off for a lightweight coding-test solution.
+with_reid: false
